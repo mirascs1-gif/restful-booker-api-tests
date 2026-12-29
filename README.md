@@ -1,6 +1,6 @@
 # API Testing: Restful-Booker (Postman)
 
-**English summary.** Manual and scripted API testing of the Restful-Booker hotel booking API in Postman. The project includes a test plan, 32 test cases (positive, negative, boundary values, equivalence classes), a Postman collection with 60 automated checks (status codes, JSON fields, data types, response time), 7 basic API security checks (no token, fake token, very long input, XSS/SQL special characters, wrong HTTP method, access to another user's booking) and 5 bug reports with severity and priority.
+**English summary.** Manual and scripted API testing of the Restful-Booker hotel booking API in Postman. The project includes a test plan, 32 test cases (positive, negative, boundary values, equivalence classes), a Postman collection with 60 automated checks (status codes, JSON fields, data types, response time), 7 basic API security checks (no token, fake token, very long input, XSS/SQL special characters, wrong HTTP method, access to another user's booking) and 6 bug reports with severity and priority. Run result on the live API: 60 checks, 45 passed, 15 failed (all failures are documented bugs).
 
 ---
 
@@ -13,17 +13,21 @@
 - [32 тест-кейса](test-cases.md): позитивные, негативные, граничные значения, классы эквивалентности, безопасность. Полная таблица с шагами: [test-cases.xlsx](test-cases.xlsx), [test-cases.csv](test-cases.csv).
 - [Коллекция Postman](postman/Restful-Booker.postman_collection.json): 32 запроса, 60 автоматических проверок.
 - [Окружение Postman](postman/Restful-Booker.postman_environment.json): переменные `baseUrl`, `token`, `bookingid` и другие.
-- [5 баг-репортов](bug-reports.md) с шагами, ожидаемым и фактическим результатом, Severity и Priority.
+- [6 баг-репортов](bug-reports.md) с шагами, ожидаемым и фактическим результатом, Severity и Priority.
 
 ## Результаты прогона
+
+Прогон 29 декабря 2026 на живом API через Postman Collection Runner.
 
 | Показатель | Значение |
 |---|---|
 | Запросов | 32 |
 | Проверок (assertions) | 60 |
-| Прошло | 47 |
-| Упало | 13 (все связаны с найденными багами) |
-| Найдено багов | 5 (3 Major, 2 Minor) + 1 замечание по безопасности |
+| Прошло | 45 |
+| Упало | 15 (все связаны с найденными багами) |
+| Ошибок выполнения | 0 |
+| Среднее время ответа | 193 мс |
+| Найдено багов | 6 (4 Major, 2 Minor) + 1 замечание по безопасности |
 
 Скриншот прогона: [screenshots/runner-result.png](screenshots/runner-result.png)
 
@@ -36,6 +40,7 @@
 | BUG-03 | Принимаются отрицательная цена, цена текстом и выезд раньше заезда | Major |
 | BUG-04 | DELETE возвращает 201, несуществующий id даёт 405 вместо 404 | Minor |
 | BUG-05 | Нет ограничения длины имени, HTML-теги сохраняются как есть | Minor |
+| BUG-06 | Basic-авторизация из документации возвращает 403 Forbidden | Major |
 
 ## Что проверяют тесты
 

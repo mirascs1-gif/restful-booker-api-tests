@@ -12,7 +12,7 @@
 | TC-06 | Поиск бронирования по имени и фамилии | Позитивный | `GET /booking?firstname=Miras&lastname=QA-Tester` | Статус 200, в результатах есть наш bookingid | Pass | — |
 | TC-07 | Полное обновление бронирования (PUT) с токеном | Позитивный | `PUT /booking/{{bookingid}}` | Статус 200, lastname = Updated, totalprice = 200 | Pass | — |
 | TC-08 | Частичное обновление (PATCH) меняет только одно поле | Позитивный | `PATCH /booking/{{bookingid}}` | Статус 200, additionalneeds изменилось, остальные поля остались как после TC-07 | Pass | — |
-| TC-09 | Обновление через Basic-авторизацию | Позитивный | `PATCH /booking/{{bookingid}}` | Статус 200, firstname = Basic | Pass | — |
+| TC-09 | Обновление через Basic-авторизацию | Позитивный | `PATCH /booking/{{bookingid}}` | Статус 200, firstname = Basic | Fail | BUG-06 |
 | TC-10 | Цена 0 (нижняя граница) | Граничный | `POST /booking` | Статус 200, totalprice = 0 | Pass | — |
 | TC-11 | Цена -1 (за нижней границей) | Граничный | `POST /booking` | Статус 400, отрицательная цена не принимается | Fail | BUG-03 |
 | TC-12 | Имя из одной буквы | Граничный | `POST /booking` | Статус 200, firstname = A | Pass | — |
