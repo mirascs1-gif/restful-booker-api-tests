@@ -1,3 +1,3 @@
 # Скриншоты
 
-Здесь будет скриншот итога прогона коллекции в Postman Collection Runner: `runner-result.png`.
+`runner-result.png` — итог прогона коллекции в Postman Collection Runner 29 декабря 2026: 60 проверок, 45 прошли, 15 упали.
